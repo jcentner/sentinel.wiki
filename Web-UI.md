@@ -11,56 +11,73 @@ sentinel serve /path/to/repo
 
 Opens automatically at `http://127.0.0.1:8888`. Use `--no-open` for headless mode.
 
-## Features
+## Run dashboard
 
-### Run dashboard
-- Severity stat cards (critical / high / medium / low)
-- Findings grouped by severity
-- Filter by severity, status, and detector
-- Click any finding for full details
+The main view after selecting a scan run. Severity stat cards give an at-a-glance summary, with findings grouped by severity level below.
 
-### Bulk triage
-- Checkboxes on findings with per-severity "select all" toggle
-- Sticky action bar for batch approve or suppress
-- Efficient workflow for processing many findings at once
+![Run overview — severity cards, filters, and grouped findings](images/run-overview.png)
 
-### Finding detail
-- Full metadata: detector, category, severity, confidence, fingerprint
-- Evidence items with code snippets and line numbers
-- Inline approve/suppress with optional reason
-- User notes and annotations
-- Recurrence data (first seen, occurrence count)
+- **Severity cards**: Critical / High / Medium / Low counts at the top
+- **Filters**: Narrow by severity, status, or detector type
+- **Compare**: Select a previous run to see what changed
+- **Grouping**: Findings are grouped by severity, then by directory
 
-### GitHub Issues page
+### Expanded findings
+
+Click a directory folder to expand and see individual findings. Each row shows the status badge, title, detector, and file location.
+
+![Expanded findings list showing complexity and lint findings](images/findings-list.png)
+
+- Bulk triage: checkboxes on each finding with per-severity "select all" toggle
+- Sticky action bar appears for batch approve or suppress
+
+## Finding detail
+
+Click any finding to see the full detail page with metadata, evidence, notes, and actions.
+
+![Finding detail page — metadata, evidence, notes, and actions](images/finding-detail-full.png)
+
+- **Metadata**: detector, category, severity, confidence, fingerprint, file location
+- **Recurrence**: how many times this finding has been seen across scans
+- **Evidence**: code snippets with line numbers, git history for the affected file
+- **Notes**: add annotations for team context
+- **Actions**: approve for GitHub issue creation, or suppress with an optional reason
+
+## Run history
+
+All past scans with finding counts and scope badges (full / incremental / targeted).
+
+![Run history table](images/runs-list.png)
+
+Select any run to drill into its findings. Use the "Compare" dropdown on a run page to diff against a previous run and see new, resolved, and persistent findings.
+
+## New scan
+
+Start a scan from the browser with full control over provider, model, capability tier, and detector selection.
+
+![New scan form with provider, model, and detector options](images/new-scan.png)
+
+- Repository path, LLM model, and embedding model fields
+- Provider and [[Capability Tiers|capability tier]] dropdowns
+- Skip-judge and incremental toggles
+- Per-detector checkboxes with capability tier badges
+
+## Settings
+
+View the active configuration, whether a `sentinel.toml` was found, and environment variable status.
+
+![Settings page showing active configuration and env vars](images/settings.png)
+
+## Other pages
+
+### GitHub Issues
 - View approved findings ready for issue creation
-- Create GitHub issues or dry-run
+- Create GitHub issues or dry-run preview
 - Config status indicator (token, owner, repo)
 
-### Scan page
-- Form-based scan with repo path, model override, embedding model
-- Skip-judge and incremental toggles
-- Progress reporting
-
-### Evaluation page
+### Evaluation
 - Run detectors against ground-truth for precision/recall measurement
-- Results history with trend visualization
-
-### Settings page
-- Active configuration display
-- `sentinel.toml` status
-- GitHub env var status
-
-### Run history
-- All past scan runs with finding counts
-- Scope badges (full / incremental / targeted)
-
-### Run comparison
-- Select two runs to compare
-- See new, resolved, and persistent findings
-
-### Eval trend chart
-- Server-side SVG chart
-- Precision and recall trends over time
+- Results history with server-side SVG trend chart
 
 ## Configuration
 
