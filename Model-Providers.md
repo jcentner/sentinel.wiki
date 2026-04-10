@@ -1,6 +1,6 @@
 # Model Providers
 
-Sentinel uses a pluggable model provider system for LLM operations (judge, semantic-drift, test-coherence, synthesis). Three providers are built in.
+Sentinel uses a pluggable model provider system for LLM operations (judge, semantic-drift, test-coherence, synthesis). Three providers are built in. Your choice of model determines which [[Capability Tiers|capability tier]] to configure.
 
 ## Provider comparison
 

@@ -10,6 +10,8 @@ Sentinel ships with 14 built-in detectors organized by tier. Each detector produ
 | **HEURISTIC** | Statistical/AST analysis, high confidence but uses thresholds | No |
 | **LLM_ASSISTED** | Uses an LLM for semantic comparison or judgment | Yes (BASIC tier minimum) |
 
+LLM-assisted detectors adapt their behavior based on your [[Capability Tiers|model capability tier]] — basic mode gives binary signals, standard+ mode gives structured analysis with specific mismatches.
+
 ## All detectors
 
 | Detector | Tier | Languages | External Tool | LLM | Page |

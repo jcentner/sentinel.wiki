@@ -9,6 +9,7 @@
 * [[CLI Reference]]
 * [[Detectors]]
 * [[Model Providers]]
+* [[Capability Tiers]]
 
 **Detectors**
 * [[Detector: Todo Scanner]]

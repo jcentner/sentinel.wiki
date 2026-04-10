@@ -75,6 +75,8 @@ min_confidence = 0.0
 | `standard` | 9B+ or small cloud (GPT-5.4-nano) | Enhanced analysis, finding cluster synthesis, richer prompts |
 | `advanced` | Frontier cloud | Deep semantic analysis (reserved for future use) |
 
+See [[Capability Tiers]] for details on how tiers affect detector behavior, the synthesis gate, and enhanced vs basic mode.
+
 ## Per-detector provider overrides
 
 Route specific detectors to different models or providers. See [[Per-Detector Providers]] for details.
