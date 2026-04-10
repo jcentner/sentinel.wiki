@@ -84,7 +84,7 @@ skip_judge = true
 skip_llm = true
 ```
 
-This runs only deterministic and heuristic detectors (12 of 14) — no semantic-drift, no test-coherence, no judge verification, no synthesis.
+This runs only deterministic and heuristic detectors. The two fully LLM-dependent detectors (semantic-drift, test-coherence) produce no findings. Docs-drift's deterministic sub-checks (stale refs, dep drift) still run — only its optional LLM doc-code comparison is skipped.
 
 ## Health checks
 

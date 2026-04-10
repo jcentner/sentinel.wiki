@@ -49,6 +49,32 @@ Created issues include:
 - Labels: `sentinel`, detector name, severity level
 - Deduplication: won't create an issue if one with the same fingerprint already exists as an open issue
 
+**Example created issue:**
+
+> **Title:** CVE-2024-3651 in idna 3.4
+>
+> **Labels:** `sentinel`, `dep-audit`, `high`
+>
+> **Body:**
+> ```
+> ## Sentinel Finding
+>
+> **Detector:** dep-audit
+> **Severity:** HIGH | **Confidence:** 1.00
+> **File:** requirements.txt
+>
+> ### Description
+> Vulnerability GHSA-jjg7-2v4v-x38h: Denial of service via resource
+> consumption for internationalized domain names.
+> Fix available: upgrade to idna >= 3.7
+>
+> ### Evidence
+> pip-audit output: idna 3.4 has known vulnerability CVE-2024-3651
+>
+> ---
+> *Created by [Local Repo Sentinel](https://github.com/jcentner/sentinel)*
+> ```
+
 ## CLI options
 
 ```bash

@@ -57,6 +57,25 @@ Enable:
 sudo systemctl enable --now sentinel.timer
 ```
 
+## Windows (WSL 2)
+
+If running Sentinel in WSL 2, use a cron job inside WSL:
+
+```bash
+# Inside WSL:
+crontab -e
+# Add:
+0 3 * * * /path/to/.venv/bin/sentinel scan /path/to/repo >> /var/log/sentinel.log 2>&1
+```
+
+Or use Windows Task Scheduler to invoke WSL:
+
+1. Open Task Scheduler → Create Basic Task
+2. Trigger: Daily at 3:00 AM
+3. Action: Start a program
+4. Program: `wsl.exe`
+5. Arguments: `-d Ubuntu -- /path/to/.venv/bin/sentinel scan /path/to/repo`
+
 ## Multi-repo scanning
 
 ```bash

@@ -51,5 +51,5 @@ go install github.com/golangci-lint/golangci-lint/cmd/golangci-lint@latest
 ## Known limitations
 
 - Requires golangci-lint installed and available in PATH
-- 150-second timeout
+- 120-second golangci-lint internal timeout, 150-second subprocess timeout
 - Skips `vendor/` directory

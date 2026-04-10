@@ -45,7 +45,7 @@ Any field left empty inherits from the global `[sentinel]` config.
 
 1. The runner creates per-detector provider instances for any detector with an override
 2. Each overridden detector receives its own `DetectorContext` with the custom provider
-3. The detector's `skip_llm` flag is set to `false` for overridden detectors (even if global `skip_judge` is true)
+3. The detector's `skip_llm` flag is set to `false` for overridden detectors (even if global `skip_llm` is true)
 4. Non-overridden detectors use the global provider
 
 ## Use cases

@@ -29,6 +29,8 @@ Sentinel ships with 14 built-in detectors organized by tier. Each detector produ
 | [[Detector: Semantic Drift\|semantic-drift]] | LLM_ASSISTED | All (docs) | — | **Required** (BASIC) | [[Detector: Semantic Drift]] |
 | [[Detector: Test Coherence\|test-coherence]] | LLM_ASSISTED | Python | — | **Required** (BASIC) | [[Detector: Test Coherence]] |
 
+> **Note on LLM_ASSISTED tier**: Docs-drift is tiered as LLM_ASSISTED but degrades gracefully — its deterministic sub-checks (stale references, dependency drift) run without any LLM. Only the doc-code semantic comparison requires a model. Semantic-drift and test-coherence produce no findings without an LLM provider.
+
 ## Enabling/disabling detectors
 
 ### Via config

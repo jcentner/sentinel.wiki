@@ -9,7 +9,7 @@ Flags files with unusually high commit frequency (churn hotspots) and analyzes c
 | **Languages** | All |
 | **External tool** | `git log` |
 | **LLM required** | No |
-| **Confidence** | 0.50–0.85 |
+| **Confidence** | 0.30–0.90 |
 
 ## What it detects
 

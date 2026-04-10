@@ -50,7 +50,7 @@ Scan multiple repositories into a shared database.
 sentinel scan-all ~/repo-a ~/repo-b --db ~/.sentinel/all.db [OPTIONS]
 ```
 
-Same options as `scan` plus `--db` is required. Exit code `2` if any repo errors.
+Same options as `scan` except `--incremental`, `--target`, and `-o/--output`. `--db` is required. Exit code `2` if any repo errors.
 
 ### `init`
 
@@ -151,6 +151,7 @@ sentinel serve /path/to/repo [OPTIONS]
 |--------|---------|-------------|
 | `--host TEXT` | `127.0.0.1` | Bind address |
 | `--port INT` | `8888` | Port number |
+| `--db TEXT` | config | Database path |
 | `--open / --no-open` | `--open` | Auto-open browser |
 
 Requires `pip install sentinel[web]`.
@@ -199,9 +200,16 @@ sentinel benchmark /path/to/repo [OPTIONS]
 
 | Option | Description |
 |--------|-------------|
+| `--model TEXT` | Model name (recorded in results) |
+| `--provider TEXT` | Provider: `ollama`, `openai`, `azure` |
+| `--api-base TEXT` | API base URL for openai/azure |
+| `--skip-judge` | Skip LLM judge step |
+| `--capability TEXT` | Model capability tier |
 | `--compare PATH` | Compare saved benchmark TOML files (repeatable) |
 | `--output-dir TEXT` | Directory for results (default: `benchmarks/`) |
 | `--ground-truth PATH` | Ground-truth file for eval metrics |
+| `--detectors TEXT` | Comma-separated detector whitelist |
+| `--skip-detectors TEXT` | Comma-separated detector blacklist |
 
 ### `prune`
 
