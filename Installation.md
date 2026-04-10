@@ -4,7 +4,7 @@
 
 - **Python 3.11+**
 - **Git** (required for git-hotspots, todo-scanner age enrichment, incremental scans)
-- **Ollama** (optional) — for local LLM judgment and semantic analysis. [Install Ollama](https://ollama.com/)
+- **LLM provider** (optional) — for the LLM judge and semantic analysis. Supported: [Ollama](https://ollama.com/) (local), OpenAI-compatible APIs, or Azure AI
 
 ### Optional external tools
 
@@ -53,9 +53,11 @@ sentinel doctor          # checks all tools and config
 
 `sentinel doctor` reports which external tools are available and which detectors will be active.
 
-## Ollama setup (optional)
+## LLM provider setup (optional)
 
-If you want LLM-assisted detectors (semantic-drift, test-coherence) or the LLM judge:
+If you want LLM-assisted detectors (semantic-drift, test-coherence) or the LLM judge, configure one of these providers:
+
+### Ollama (local, default)
 
 ```bash
 # Install Ollama (see https://ollama.com/)
@@ -64,3 +66,39 @@ ollama serve                # start the server
 ```
 
 Sentinel connects to Ollama at `http://localhost:11434` by default. Override with `--ollama-url` or `ollama_url` in `sentinel.toml`.
+
+### OpenAI-compatible
+
+```toml
+# sentinel.toml
+[sentinel]
+provider = "openai"
+model = "gpt-4o-mini"
+api_base = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+model_capability = "standard"
+```
+
+```bash
+export OPENAI_API_KEY=sk-...
+```
+
+Also works with any OpenAI-compatible endpoint (LiteLLM, vLLM, etc.).
+
+### Azure AI
+
+```toml
+# sentinel.toml
+[sentinel]
+provider = "azure"
+model = "gpt-5.4-nano"
+api_base = "https://your-resource.services.ai.azure.com"
+api_key_env = "AZURE_API_KEY"
+model_capability = "standard"
+```
+
+```bash
+export AZURE_API_KEY=...
+```
+
+See [[Model Providers]] for full details on each provider.

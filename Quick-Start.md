@@ -34,7 +34,9 @@ Scan complete: 12 findings in run #1
 Report: /path/to/your/repo/.sentinel/report-1.md
 ```
 
-> **No LLM?** Add `--skip-judge --skip-llm` to run with only deterministic detectors. No Ollama or cloud provider needed.
+> **No LLM?** Add `--skip-judge --skip-llm` to run with only deterministic detectors. No model provider needed.
+>
+> **Using a cloud provider instead of Ollama?** Configure it in `sentinel.toml` — see [[Model Providers]] for OpenAI and Azure setup.
 
 ## 3. Review the report
 
