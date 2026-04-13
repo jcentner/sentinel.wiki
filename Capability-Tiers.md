@@ -42,6 +42,8 @@ This is intentional. The tier system is **advisory, not a gate** — it warns ab
 | unused-deps | none | Import/dependency cross-reference |
 | **semantic-drift** | **basic** | LLM compares docs against code |
 | **test-coherence** | **basic** | LLM compares tests against implementation |
+| **inline-comment-drift** | **basic** | LLM compares docstrings against function code |
+| **intent-comparison** | **advanced** | Multi-artifact triangulation (code + docstring + tests + docs) |
 
 ### LLM judge (no tier gate)
 
@@ -57,6 +59,8 @@ This is the **only hard gate** in the system. When Sentinel groups related findi
 ## Enhanced vs basic mode
 
 The two LLM-assisted detectors (semantic-drift and test-coherence) adapt their behavior based on the configured tier. This happens automatically — no additional configuration needed.
+
+The newer detectors (inline-comment-drift and intent-comparison) follow the same pattern — see their individual pages for tier-specific behavior details.
 
 ### semantic-drift
 
@@ -118,10 +122,10 @@ When a per-detector override includes `model_capability`, that value is used ins
 
 | Your setup | Recommended tier | What you get |
 |-----------|-----------------|--------------|
-| No LLM / `skip_llm = true` | `none` | 12 deterministic detectors, no judge |
-| Qwen3.5 4B (default) | `basic` | All 14 detectors + judge, binary LLM signals |
+| No LLM / `skip_llm = true` | `none` | 14 deterministic detectors, no judge |
+| Qwen3.5 4B (default) | `basic` | All 18 detectors + judge, binary LLM signals |
 | Qwen3.5 8B or small cloud model | `standard` | Enhanced detector output + cluster synthesis |
-| Frontier cloud model | `advanced` | Same as standard today (future detectors will use this) |
+| Frontier cloud model | `advanced` | Same as standard + intent-comparison at full accuracy |
 
 **Setting the tier too high doesn't unlock extra features** — it just tells Sentinel to use larger prompts and expect structured output. If your model can't handle those prompts, you'll get parse failures that fall back to basic behavior. It's better to be honest about your model's capability.
 

@@ -26,6 +26,10 @@
 * [[Detector: Stale Env]]
 * [[Detector: Semantic Drift]]
 * [[Detector: Test Coherence]]
+* [[Detector: CI/CD Drift]]
+* [[Detector: Architecture Drift]]
+* [[Detector: Inline Comment Drift]]
+* [[Detector: Intent Comparison]]
 
 **Advanced**
 * [[Per-Detector Providers]]

@@ -1,6 +1,6 @@
 # Detectors
 
-Sentinel ships with 14 built-in detectors organized by tier. Each detector produces evidence-backed findings with severity, confidence, and file location.
+Sentinel ships with 18 built-in detectors organized by tier. Each detector produces evidence-backed findings with severity, confidence, and file location.
 
 ## Detector tiers
 
@@ -30,6 +30,10 @@ LLM-assisted detectors adapt their behavior based on your [[Capability Tiers|mod
 | [[Detector: Docs Drift\|docs-drift]] | LLM_ASSISTED | All (docs) | — | Optional | [[Detector: Docs Drift]] |
 | [[Detector: Semantic Drift\|semantic-drift]] | LLM_ASSISTED | All (docs) | — | **Required** (BASIC) | [[Detector: Semantic Drift]] |
 | [[Detector: Test Coherence\|test-coherence]] | LLM_ASSISTED | Python | — | **Required** (BASIC) | [[Detector: Test Coherence]] |
+| [[Detector: CI/CD Drift\|cicd-drift]] | DETERMINISTIC | Any (YAML/Docker) | — | No | [[Detector: CI/CD Drift]] |
+| [[Detector: Architecture Drift\|architecture-drift]] | DETERMINISTIC | Python | — | No | [[Detector: Architecture Drift]] |
+| [[Detector: Inline Comment Drift\|inline-comment-drift]] | LLM_ASSISTED | Python | — | **Required** (BASIC) | [[Detector: Inline Comment Drift]] |
+| [[Detector: Intent Comparison\|intent-comparison]] | LLM_ASSISTED | Python | — | **Required** (ADVANCED) | [[Detector: Intent Comparison]] |
 
 > **Note on LLM_ASSISTED tier**: Docs-drift is tiered as LLM_ASSISTED but degrades gracefully — its deterministic sub-checks (stale references, dependency drift) run without any LLM. Only the doc-code semantic comparison requires a model. Semantic-drift and test-coherence produce no findings without an LLM provider.
 

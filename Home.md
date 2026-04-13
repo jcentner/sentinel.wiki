@@ -6,7 +6,7 @@ Sentinel runs on your local machine, scans a codebase with deterministic detecto
 
 ## Key Features
 
-- **14 built-in detectors** covering Python, JavaScript/TypeScript, Go, Rust, and polyglot documentation
+- **18 built-in detectors** covering Python, JavaScript/TypeScript, Go, Rust, and polyglot documentation
 - **Pluggable LLM providers** — Ollama (local, default), OpenAI-compatible, Azure AI; optional, degrades gracefully
 - **Evidence-backed findings** — every finding cites concrete code, config, or history evidence
 - **Fingerprint deduplication** across runs via SQLite

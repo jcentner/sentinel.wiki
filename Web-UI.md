@@ -79,6 +79,16 @@ View the active configuration, whether a `sentinel.toml` was found, and environm
 - Run detectors against ground-truth for precision/recall measurement
 - Results history with server-side SVG trend chart
 
+### LLM Call Log
+- Filterable log of every LLM interaction (prompts, responses, tokens, timing, verdicts)
+- Filter by detector, run, or verdict
+- Useful for debugging false positives and tuning prompts
+
+### Detectors / Compatibility
+- Model-detector compatibility matrix showing empirical quality ratings
+- Per-detector configuration form (enable/disable, per-detector provider overrides)
+- All 18 built-in detectors listed with tier badges
+
 ## Configuration
 
 ```bash
